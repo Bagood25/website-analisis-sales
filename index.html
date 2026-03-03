@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard Sales Pro</title>
+    
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="container">
+    <h1 class="main-title">Dashboard Analisa Sales</h1>
+
+    <div class="upload-area">
+        <h3>📂 Upload File Laporan</h3>
+        <p>Bisa file Excel (.xls, .xlsx) ATAU file CSV (.csv)</p>
+        <input type="file" id="fileInput" multiple accept=".csv, .xls, .xlsx">
+        <p id="status" class="status-text"></p>
+    </div>
+
+    <div class="filter-area" style="display: none;" id="filterContainer">
+        <label for="monthFilter">📅 Filter Periode: </label>
+        <select id="monthFilter"></select>
+    </div>
+
+    <div class="summary-grid" id="summarySection" style="display: none;">
+        <div class="summary-card">
+            <h4>💰 Total Omzet</h4>
+            <p id="totalRevenue">Rp 0</p>
+        </div>
+        <div class="summary-card">
+            <h4>📦 Total Terjual</h4>
+            <p id="totalQty">0 pcs</p>
+        </div>
+        <div class="summary-card highlight">
+            <h4>🔥 Item Terlaris</h4>
+            <p id="topItemName" style="font-size: 1rem;">-</p>
+            <small id="topItemQty">0 pcs</small>
+        </div>
+        <div class="summary-card highlight">
+            <h4>👑 Sultan (Top Cust)</h4>
+            <p id="topCustomerName" style="font-size: 1rem;">-</p>
+            <small id="topCustomerOmzet">Rp 0</small>
+        </div>
+    </div>
+
+    <div class="charts-grid">
+        <div class="card full-width">
+            <h2>💸 Grafik Omzet Bulanan (Rupiah)</h2>
+            <div class="chart-container"><canvas id="trendChart"></canvas></div>
+        </div>
+        <div class="card full-width">
+            <h2>📦 Grafik Penjualan Barang (Pcs)</h2>
+            <div class="chart-container"><canvas id="qtyChart"></canvas></div>
+        </div>
+        <div class="card">
+            <h2>🏆 Top Kategori (Revenue)</h2>
+            <div class="chart-container"><canvas id="categoryChart"></canvas></div>
+        </div>
+        <div class="card">
+            <h2>⭐ Top Brand</h2>
+            <div class="chart-container"><canvas id="brandChart"></canvas></div>
+        </div>
+    </div>
+
+    <div class="tables-grid" id="tablesSection" style="display: none;">
+        <div class="card">
+            <h2>👑 Top 10 Konsumen</h2>
+            <div class="table-responsive">
+                <table id="customerTable">
+                    <thead>
+                        <tr>
+                            <th>Rank</th>
+                            <th>Nama Konsumen</th>
+                            <th>Jml Beli</th>
+                            <th>Total Belanja</th>
+                        </tr>
+                    </thead>
+                    <tbody></tbody>
+                </table>
+            </div>
+        </div>
+
+        <div class="card">
+            <h2>🔥 Top 10 Produk Terlaris</h2>
+            <div class="table-responsive">
+                <table id="productTable">
+                    <thead>
+                        <tr>
+                            <th>Rank</th>
+                            <th>Nama Produk</th>
+                            <th>Terjual</th>
+                            <th>Omzet</th>
+                        </tr>
+                    </thead>
+                    <tbody></tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
